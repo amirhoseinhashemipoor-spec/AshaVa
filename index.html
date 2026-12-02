@@ -1,248 +1,241 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AshaVa — جایی برای ساختن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d12;
+    --surface:#12151d;
+    --surface-2:#171b25;
+    --text:#e8eaf0;
+    --muted:#9aa3b2;
+    --accent:#6c5ce7;
+    --accent-2:#00d2ff;
+    --border:rgba(255,255,255,.08);
+    --radius:18px;
+  }
 
-  <title>ASHVA Gaming | دنیای گیمینگ</title>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Vazirmatn',system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(108,92,231,.25), transparent 60%),
+      radial-gradient(900px 500px at 0% 10%, rgba(0,210,255,.12), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    line-height:1.8;
+    min-height:100vh;
+  }
 
-  <meta name="description" content="به ASHVA Gaming خوش آمدید؛ دنیای بازی‌های کامپیوتری، اخبار گیمینگ، معرفی بازی‌ها و جامعه گیمرها.">
+  /* ===== Header ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(11,13,18,.6);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{
+    max-width:1100px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;
+  }
+  .logo{
+    font-weight:800;font-size:1.25rem;letter-spacing:.5px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .nav a{
+    color:var(--muted);text-decoration:none;font-size:.95rem;
+    margin-inline-start:20px;transition:color .2s;
+  }
+  .nav a:hover{color:var(--text)}
 
-  <meta name="keywords" content="ASHVA, ASHVA Gaming, گیمینگ, بازی کامپیوتری, PC Gaming">
+  /* ===== Hero ===== */
+  .hero{
+    max-width:1100px;margin:0 auto;
+    padding:90px 24px 40px;
+    text-align:center;
+  }
+  .hero h1{
+    font-size:clamp(2rem,5vw,3.4rem);
+    font-weight:800;line-height:1.3;
+    margin-bottom:18px;
+  }
+  .hero h1 span{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{
+    color:var(--muted);font-size:1.1rem;
+    max-width:620px;margin:0 auto 10px;
+  }
 
-  <meta name="author" content="ASHVA Gaming">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#07130f">
+  /* ===== Cards ===== */
+  .cards{
+    max-width:1100px;margin:40px auto 0;
+    padding:0 24px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:22px;
+  }
+  .card{
+    background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:28px 24px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .card::before{
+    content:"";
+    position:absolute;inset:0;
+    background:radial-gradient(400px 200px at 50% -20%, rgba(108,92,231,.25), transparent 70%);
+    opacity:0;transition:opacity .3s;
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(108,92,231,.5);
+    box-shadow:0 20px 40px -20px rgba(108,92,231,.45);
+  }
+  .card:hover::before{opacity:1}
+  .card .icon{
+    width:48px;height:48px;border-radius:14px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    font-size:1.4rem;margin-bottom:16px;
+    position:relative;z-index:1;
+  }
+  .card h3{
+    font-size:1.15rem;font-weight:700;margin-bottom:8px;
+    position:relative;z-index:1;
+  }
+  .card p{
+    color:var(--muted);font-size:.95rem;
+    position:relative;z-index:1;
+  }
 
-  <meta property="og:title" content="ASHVA Gaming">
-  <meta property="og:description" content="Enter the world of ASHVA Gaming.">
-  <meta property="og:type" content="website">
+  /* ===== Profile ===== */
+  .profile{
+    max-width:1100px;margin:100px auto 60px;
+    padding:0 24px;
+  }
+  .profile-box{
+    display:flex;align-items:center;gap:32px;
+    background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:36px;
+    flex-wrap:wrap;
+  }
+  .avatar{
+    width:120px;height:120px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;
+    font-size:2.4rem;font-weight:800;color:#fff;
+    flex-shrink:0;
+    box-shadow:0 0 0 6px rgba(108,92,231,.15);
+  }
+  .profile-info{flex:1;min-width:240px}
+  .profile-info h2{
+    font-size:1.6rem;font-weight:800;margin-bottom:6px;
+  }
+  .profile-info .role{
+    color:var(--accent-2);font-size:.95rem;margin-bottom:14px;
+  }
+  .profile-info p{color:var(--muted);font-size:.98rem;margin-bottom:18px}
+  .links{display:flex;gap:12px;flex-wrap:wrap}
+  .links a{
+    text-decoration:none;color:var(--text);
+    background:rgba(255,255,255,.06);
+    border:1px solid var(--border);
+    padding:8px 16px;border-radius:999px;
+    font-size:.85rem;transition:all .2s;
+  }
+  .links a:hover{
+    background:rgba(108,92,231,.2);
+    border-color:rgba(108,92,231,.5);
+  }
 
-  <!-- Google Search Console Verification -->
-  <meta name="google-site-verification" content="dxi_lAcBma8CaTd7zBkwn7NWnNUb1P_2radDAKyS_I0">
+  /* ===== Footer ===== */
+  footer{
+    text-align:center;padding:30px 24px;
+    color:var(--muted);font-size:.85rem;
+    border-top:1px solid var(--border);
+  }
 
-  <link rel="stylesheet" href="style.css">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  /* ===== Mobile ===== */
+  @media (max-width:640px){
+    .hero{padding-top:60px}
+    .profile-box{padding:24px;text-align:center;justify-content:center}
+    .links{justify-content:center}
+  }
+</style>
 </head>
-
 <body>
 
-  <!-- افکت برف -->
-  <div class="snow" aria-hidden="true"></div>
-
-  <!-- نوار بالایی -->
-  <header class="header">
-    <a href="#" class="logo">
-      <span class="logo-icon">A</span>
-      <span>ASHVA<span class="green"> GAMING</span></span>
-    </a>
-
-    <nav class="nav" id="nav">
-      <a href="#home">خانه</a>
-      <a href="#games">بازی‌ها</a>
-      <a href="#news">اخبار</a>
-      <a href="#community">جامعه گیمرها</a>
-    </nav>
-
-    <div class="header-actions">
-      <button class="login-btn" id="loginBtn">ورود / ثبت‌نام</button>
-      <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button>
+<!-- ===== Header ===== -->
+<header>
+  <nav class="nav">
+    <div class="logo">AshaVa</div>
+    <div>
+      <a href="#cards">امکانات</a>
+      <a href="#profile">پروفایل</a>
     </div>
-  </header>
+  </nav>
+</header>
 
-  <main>
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <h1>اینجا <span>چیزهای خفن</span> ساخته می‌شوند</h1>
+  <p>جایی برای ایده‌های جسورانه، طراحی‌های متفاوت و تجربه‌هایی که فراموش نمی‌شوند.</p>
+</section>
 
-    <!-- صفحه اصلی -->
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <span class="season-label">❄ WINTER SEASON 2026 ❄</span>
+<!-- ===== Cards ===== -->
+<section class="cards" id="cards">
+  <div class="card">
+    <div class="icon">⚡</div>
+    <h3>سریع و بی‌وقفه</h3>
+    <p>ساخته‌شده برای سرعت؛ بدون معطلی، بدون وقفه. تجربه‌ای روان که کاربر را نگه می‌دارد.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🎯</div>
+    <h3>دقیق و هدفمند</h3>
+    <p>هر جزئیات با هدف طراحی شده. هیچ چیز اضافه‌ای وجود ندارد، فقط آنچه لازم است.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🚀</div>
+    <h3>آماده‌ی پرواز</h3>
+    <p>زیرساختی مدرن و مقیاس‌پذیر که همراه رشد شما بزرگ می‌شود، نه جلوی آن را می‌گیرد.</p>
+  </div>
+</section>
 
-        <h1>
-          به دنیای
-          <span class="green">ASHVA</span>
-          خوش آمدی
-        </h1>
-
-        <p>
-          جایی برای گیمرها، ماجراجویی‌ها و تجربه‌های فراموش‌نشدنی.
-          دنیای بازی را با ASHVA تجربه کن.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#games" class="primary-btn">مشاهده بازی‌ها</a>
-          <a href="#community" class="secondary-btn">ورود به جامعه</a>
-        </div>
-
-        <div class="hero-stats">
-          <div>
-            <strong>ASHVA</strong>
-            <span>دنیای گیمینگ</span>
-          </div>
-          <div>
-            <strong>2026</strong>
-            <span>فصل جدید</span>
-          </div>
-          <div>
-            <strong>∞</strong>
-            <span>ماجراجویی</span>
-          </div>
-        </div>
+<!-- ===== Profile ===== -->
+<section class="profile" id="profile">
+  <div class="profile-box">
+    <div class="avatar">ا</div>
+    <div class="profile-info">
+      <h2>امیرحسین هاشمی‌پور</h2>
+      <div class="role">توسعه‌دهنده و سازنده‌ی تجربه‌های وب</div>
+      <p>عاشق ساختن چیزهایی که هم کار می‌کنند هم چشم را نوازش می‌دهند. اینجا خانه‌ی ایده‌های من است.</p>
+      <div class="links">
+        <a href="https://github.com/amirhoseinhashemipoor-spec" target="_blank">GitHub</a>
+        <a href="#" target="_blank">لینکدین</a>
+        <a href="#" target="_blank">تماس</a>
       </div>
-
-      <div class="hero-decoration">
-        <div class="christmas-tree">🎄</div>
-        <div class="hero-circle"></div>
-        <span class="floating-star star-one">✦</span>
-        <span class="floating-star star-two">❄</span>
-        <span class="floating-star star-three">✧</span>
-      </div>
-    </section>
-
-    <!-- نوار مناسبتی -->
-    <section class="winter-banner">
-      <span>🎁</span>
-      <div>
-        <strong>جشن زمستانی ASHVA</strong>
-        <p>فصل جدید، ماجراجویی‌های جدید و لحظه‌های هیجان‌انگیز!</p>
-      </div>
-      <span class="winter-decoration">❄️</span>
-    </section>
-
-    <!-- بازی ها -->
-    <section class="section" id="games">
-      <div class="section-heading">
-        <div>
-          <span class="section-tag">GAME LIBRARY</span>
-          <h2>دنیای بازی‌ها</h2>
-          <p>بازی‌های مورد علاقه‌ات را پیدا کن.</p>
-        </div>
-        <a href="#community" class="view-all">بیشتر بدانید ←</a>
-      </div>
-
-      <div class="games-grid">
-
-        <article class="game-card">
-          <div class="game-image game-one">
-            <span class="game-icon">⚔️</span>
-            <span class="game-label">ACTION</span>
-          </div>
-          <div class="game-info">
-            <h3>Action World</h3>
-            <p>ماجراجویی در دنیایی پر از چالش.</p>
-            <span class="game-category">اکشن و ماجراجویی</span>
-          </div>
-        </article>
-
-        <article class="game-card">
-          <div class="game-image game-two">
-            <span class="game-icon">🚀</span>
-            <span class="game-label">SCI-FI</span>
-          </div>
-          <div class="game-info">
-            <h3>Space Mission</h3>
-            <p>سفر به دنیای ناشناخته‌ها.</p>
-            <span class="game-category">علمی تخیلی</span>
-          </div>
-        </article>
-
-        <article class="game-card">
-          <div class="game-image game-three">
-            <span class="game-icon">🏎️</span>
-            <span class="game-label">RACING</span>
-          </div>
-          <div class="game-info">
-            <h3>Speed Legends</h3>
-            <p>سرعت را در مسابقات تجربه کن.</p>
-            <span class="game-category">مسابقه‌ای</span>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- اخبار -->
-    <section class="section news-section" id="news">
-      <div class="section-heading">
-        <div>
-          <span class="section-tag">LATEST UPDATES</span>
-          <h2>آخرین اخبار</h2>
-          <p>جدیدترین اتفاقات دنیای ASHVA.</p>
-        </div>
-      </div>
-
-      <div class="news-card">
-        <div class="news-icon">🎄</div>
-        <div class="news-content">
-          <span class="news-date">DECEMBER 2026</span>
-          <h3>تم زمستانی ASHVA منتشر شد!</h3>
-          <p>
-            به مناسبت فصل زمستان، ظاهر سایت ASHVA با حال‌وهوای کریسمس
-            و زمستان طراحی شده است.
-          </p>
-        </div>
-        <span class="news-arrow">❄</span>
-      </div>
-    </section>
-
-    <!-- پروفایل -->
-    <section class="section profile-section" id="profile">
-      <div class="profile-box">
-        <div class="profile-avatar">👤</div>
-        <div class="profile-text">
-          <span class="section-tag">PLAYER PROFILE</span>
-          <h2 id="profileName">گیمر مهمان</h2>
-          <p id="profileStatus">برای ساخت پروفایل وارد حساب نمایشی خود شو.</p>
-        </div>
-        <button class="primary-btn" id="profileBtn">پروفایل من</button>
-      </div>
-    </section>
-
-    <!-- جامعه گیمرها -->
-    <section class="community-section" id="community">
-      <span class="section-tag">JOIN THE COMMUNITY</span>
-      <h2>بخشی از دنیای ASHVA باش</h2>
-      <p>ماجراجویی تو از اینجا شروع می‌شود.</p>
-      <button class="primary-btn" id="communityBtn">ساخت پروفایل نمایشی</button>
-    </section>
-
-  </main>
-
-  <!-- فوتر -->
-  <footer class="footer">
-    <a href="#home" class="logo">
-      <span class="logo-icon">A</span>
-      <span>ASHVA<span class="green"> GAMING</span></span>
-    </a>
-
-    <p>© 2026 ASHVA Gaming. All rights reserved.</p>
-
-    <a href="#home" class="back-top">بازگشت به بالا ↑</a>
-  </footer>
-
-  <!-- پنجره ورود نمایشی -->
-  <div class="modal" id="loginModal">
-    <div class="modal-box">
-      <button class="close-modal" id="closeModal" aria-label="بستن">×</button>
-
-      <div class="modal-logo">A</div>
-      <h2>به ASHVA خوش آمدی</h2>
-      <p>برای ساخت پروفایل نمایشی، یک نام کاربری انتخاب کن.</p>
-
-      <label for="username">نام کاربری</label>
-      <input type="text" id="username" placeholder="نام گیمر خود را وارد کن" maxlength="20">
-
-      <button class="primary-btn modal-submit" id="saveProfile">ساخت پروفایل</button>
-
-      <p class="demo-note">این نسخه آزمایشی است و حساب واقعی ایجاد نمی‌کند.</p>
     </div>
   </div>
+</section>
 
-  <script src="script.js"></script>
+<!-- ===== Footer ===== -->
+<footer>
+  ساخته‌شده با ☕ و کمی دیوانگی — AshaVa
+</footer>
 
 </body>
 </html>
