@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AshaVa — ساخته‌شده برای متفاوت بودن</title>
+<title>Nanas kade</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#06070b;
-    --surface:#0e1119;
-    --surface-2:#141926;
-    --text:#eef1f7;
-    --muted:#8b95a7;
-    --accent:#7c5cff;
-    --accent-2:#00e0ff;
-    --accent-3:#ff4d9d;
+    --bg:#07060d;
+    --surface:#0f0d18;
+    --surface-2:#161222;
+    --text:#f1eefb;
+    --muted:#9d95b8;
+    --accent:#a855f7;
+    --accent-2:#22d3ee;
+    --accent-3:#f472b6;
+    --gold:#fbbf24;
     --border:rgba(255,255,255,.08);
     --radius:20px;
   }
@@ -31,39 +32,46 @@
     overflow-x:hidden;
   }
 
-  /* ===== پس‌زمینه ذرات ===== */
-  #particles{
-    position:fixed;inset:0;z-index:-1;
+  /* ===== پس‌زمینه ===== */
+  #space{
+    position:fixed;inset:0;z-index:-2;
     background:
-      radial-gradient(1200px 700px at 85% -10%, rgba(124,92,255,.25), transparent 60%),
-      radial-gradient(900px 600px at 0% 20%, rgba(0,224,255,.14), transparent 60%),
-      radial-gradient(800px 500px at 50% 120%, rgba(255,77,157,.10), transparent 60%);
+      radial-gradient(1200px 700px at 85% -10%, rgba(168,85,247,.25), transparent 60%),
+      radial-gradient(900px 600px at 0% 20%, rgba(34,211,238,.18), transparent 60%),
+      radial-gradient(800px 500px at 50% 120%, rgba(244,114,182,.14), transparent 60%);
   }
-  .grid-overlay{
-    position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background-image:
-      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
-    background-size:60px 60px;
-    mask-image:radial-gradient(ellipse at center, black 30%, transparent 80%);
-    -webkit-mask-image:radial-gradient(ellipse at center, black 30%, transparent 80%);
+  #snow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .flake{
+    position:absolute;top:-10px;color:#fff;opacity:.7;
+    animation:fall linear infinite;
+    text-shadow:0 0 6px rgba(255,255,255,.6);
+  }
+  @keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+  .star{
+    position:absolute;width:3px;height:3px;border-radius:50%;
+    background:#fff;opacity:.7;
+    animation:twinkle 2.5s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:.15;transform:scale(.8)}
+    50%{opacity:.95;transform:scale(1.3)}
   }
 
   /* ===== Header ===== */
   header{
     position:sticky;top:0;z-index:50;
     backdrop-filter:blur(16px);
-    background:rgba(6,7,11,.55);
+    background:rgba(7,6,13,.55);
     border-bottom:1px solid var(--border);
     transition:background .3s;
   }
   .nav{
-    max-width:1150px;margin:0 auto;
+    max-width:1200px;margin:0 auto;
     display:flex;align-items:center;justify-content:space-between;
-    padding:16px 24px;
+    padding:14px 24px;
   }
   .logo{
-    font-weight:900;font-size:1.35rem;letter-spacing:.5px;
+    font-weight:900;font-size:1.3rem;letter-spacing:.5px;
     background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
     background-size:200% 200%;
     -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -73,31 +81,45 @@
     0%,100%{background-position:0% 50%}
     50%{background-position:100% 50%}
   }
-  .nav a{
-    color:var(--muted);text-decoration:none;font-size:.95rem;
-    margin-inline-start:22px;transition:color .2s;
-    position:relative;
+
+  /* دکمه بالا چپ → پروفایل */
+  .profile-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 18px;
+    background:linear-gradient(135deg,rgba(168,85,247,.25),rgba(34,211,238,.18));
+    border:1px solid rgba(168,85,247,.45);
+    color:var(--text);
+    border-radius:12px;
+    font-size:.9rem;font-weight:600;
+    text-decoration:none;cursor:pointer;
+    transition:all .25s;
   }
-  .nav a::after{
-    content:"";position:absolute;bottom:-4px;right:0;width:0;height:2px;
-    background:linear-gradient(90deg,var(--accent),var(--accent-2));
-    transition:width .3s;
+  .profile-btn:hover{
+    background:linear-gradient(135deg,rgba(168,85,247,.4),rgba(34,211,238,.3));
+    border-color:rgba(168,85,247,.8);
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px -10px rgba(168,85,247,.6);
   }
-  .nav a:hover{color:var(--text)}
-  .nav a:hover::after{width:100%}
+  .profile-btn .avatar-mini{
+    width:24px;height:24px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;
+    font-size:.75rem;font-weight:800;color:#fff;
+    overflow:hidden;flex-shrink:0;
+  }
+  .profile-btn .avatar-mini img{width:100%;height:100%;object-fit:cover}
 
   /* ===== Hero ===== */
   .hero{
-    max-width:1150px;margin:0 auto;
-    padding:110px 24px 50px;
+    max-width:1200px;margin:0 auto;
+    padding:90px 24px 50px;
     text-align:center;
-    position:relative;
   }
   .badge{
     display:inline-flex;align-items:center;gap:8px;
-    background:rgba(124,92,255,.12);
-    border:1px solid rgba(124,92,255,.35);
-    color:#c9bcff;
+    background:rgba(168,85,247,.12);
+    border:1px solid rgba(168,85,247,.35);
+    color:#d6c8ff;
     padding:7px 16px;border-radius:999px;
     font-size:.82rem;margin-bottom:26px;
     animation:fadeUp .8s ease both;
@@ -115,10 +137,11 @@
   }
 
   .hero h1{
-    font-size:clamp(2.2rem,6vw,4rem);
-    font-weight:900;line-height:1.25;
-    margin-bottom:22px;
+    font-size:clamp(2.6rem,8vw,5rem);
+    font-weight:900;line-height:1.15;
+    margin-bottom:20px;
     animation:fadeUp .8s .1s ease both;
+    letter-spacing:-1px;
   }
   .hero h1 .grad{
     background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
@@ -127,39 +150,9 @@
     animation:gradientMove 6s ease infinite;
   }
   .hero p{
-    color:var(--muted);font-size:1.12rem;
-    max-width:640px;margin:0 auto 34px;
+    color:var(--muted);font-size:1.1rem;
+    max-width:620px;margin:0 auto;
     animation:fadeUp .8s .2s ease both;
-  }
-
-  .hero-actions{
-    display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
-    animation:fadeUp .8s .3s ease both;
-  }
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:13px 28px;border-radius:999px;
-    font-size:.98rem;font-weight:600;
-    text-decoration:none;cursor:pointer;border:none;
-    transition:transform .2s, box-shadow .3s;
-  }
-  .btn-primary{
-    background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    color:#06070b;
-    box-shadow:0 10px 30px -10px rgba(124,92,255,.7);
-  }
-  .btn-primary:hover{
-    transform:translateY(-3px);
-    box-shadow:0 18px 40px -12px rgba(124,92,255,.9);
-  }
-  .btn-ghost{
-    background:rgba(255,255,255,.05);
-    border:1px solid var(--border);
-    color:var(--text);
-  }
-  .btn-ghost:hover{
-    background:rgba(255,255,255,.1);
-    transform:translateY(-3px);
   }
 
   @keyframes fadeUp{
@@ -169,30 +162,42 @@
 
   /* ===== Cards ===== */
   .cards{
-    max-width:1150px;margin:70px auto 0;
+    max-width:1200px;margin:60px auto 70px;
     padding:0 24px;
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
     gap:24px;
   }
   .card{
-    background:linear-gradient(180deg,var(--surface-2),var(--surface));
-    border:1px solid var(--border);
     border-radius:var(--radius);
-    padding:32px 26px;
+    padding:34px 28px;
     position:relative;
     overflow:hidden;
     opacity:0;transform:translateY(30px);
     transition:transform .4s cubic-bezier(.2,.8,.2,1),
                border-color .3s, box-shadow .4s;
+    border:1px solid var(--border);
+    isolation:isolate;
   }
   .card.revealed{opacity:1;transform:translateY(0)}
-  .card::before{
-    content:"";
-    position:absolute;inset:0;
-    background:radial-gradient(500px 240px at 50% -20%, rgba(124,92,255,.3), transparent 70%);
-    opacity:0;transition:opacity .4s;
+
+  /* تم‌های اختصاصی */
+  .card.theme-1{
+    background:
+      radial-gradient(500px 300px at 100% 0%, rgba(244,114,182,.25), transparent 70%),
+      linear-gradient(180deg,#1a1226,#0f0d18);
   }
+  .card.theme-2{
+    background:
+      radial-gradient(500px 300px at 0% 0%, rgba(34,211,238,.22), transparent 70%),
+      linear-gradient(180deg,#0f1a22,#0d1418);
+  }
+  .card.theme-3{
+    background:
+      radial-gradient(500px 300px at 50% 0%, rgba(251,191,36,.20), transparent 70%),
+      linear-gradient(180deg,#1a160a,#141005);
+  }
+
   .card::after{
     content:"";
     position:absolute;inset:-1px;border-radius:var(--radius);
@@ -205,196 +210,292 @@
   }
   .card:hover{
     transform:translateY(-8px);
-    box-shadow:0 24px 50px -24px rgba(124,92,255,.5);
+    box-shadow:0 24px 50px -24px rgba(168,85,247,.5);
   }
-  .card:hover::before{opacity:1}
   .card:hover::after{opacity:1}
 
   .card .icon{
-    width:54px;height:54px;border-radius:16px;
+    width:58px;height:58px;border-radius:18px;
     display:grid;place-items:center;
-    background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    font-size:1.6rem;margin-bottom:18px;
+    font-size:1.7rem;margin-bottom:20px;
     position:relative;z-index:1;
-    box-shadow:0 8px 20px -6px rgba(124,92,255,.6);
     transition:transform .3s;
   }
+  .theme-1 .icon{background:linear-gradient(135deg,#f472b6,#a855f7);box-shadow:0 10px 25px -8px rgba(244,114,182,.7)}
+  .theme-2 .icon{background:linear-gradient(135deg,#22d3ee,#3b82f6);box-shadow:0 10px 25px -8px rgba(34,211,238,.7)}
+  .theme-3 .icon{background:linear-gradient(135deg,#fbbf24,#f97316);box-shadow:0 10px 25px -8px rgba(251,191,36,.7)}
   .card:hover .icon{transform:scale(1.1) rotate(-6deg)}
+
   .card h3{
-    font-size:1.2rem;font-weight:800;margin-bottom:10px;
-    position:relative;z-index:1;
+    font-size:1.15rem;font-weight:800;margin-bottom:12px;
+    position:relative;z-index:1;line-height:1.5;
   }
   .card p{
-    color:var(--muted);font-size:.96rem;
+    color:var(--muted);font-size:.95rem;
     position:relative;z-index:1;
   }
   .card .num{
     position:absolute;top:14px;left:20px;
-    font-size:3.4rem;font-weight:900;
-    color:rgba(255,255,255,.04);
+    font-size:3.6rem;font-weight:900;
+    color:rgba(255,255,255,.05);
     z-index:0;line-height:1;
   }
 
-  /* ===== Profile ===== */
-  .profile{
-    max-width:1150px;margin:110px auto 70px;
+  /* ===== Divider ===== */
+  .divider{
+    max-width:1200px;margin:0 auto;
     padding:0 24px;
   }
-  .profile-box{
-    display:flex;align-items:center;gap:36px;
-    background:linear-gradient(180deg,var(--surface-2),var(--surface));
-    border:1px solid var(--border);
-    border-radius:26px;
-    padding:40px;
-    flex-wrap:wrap;
-    position:relative;
-    overflow:hidden;
-  }
-  .profile-box::before{
-    content:"";
-    position:absolute;top:-50%;right:-20%;
-    width:400px;height:400px;
-    background:radial-gradient(circle, rgba(124,92,255,.25), transparent 70%);
-    pointer-events:none;
-  }
-  .avatar-wrap{
-    position:relative;flex-shrink:0;
-  }
-  .avatar-wrap::before{
-    content:"";position:absolute;inset:-6px;border-radius:50%;
-    background:conic-gradient(var(--accent),var(--accent-2),var(--accent-3),var(--accent));
-    animation:spin 4s linear infinite;
-    filter:blur(2px);
-  }
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .avatar{
-    width:124px;height:124px;border-radius:50%;
-    background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    display:grid;place-items:center;
-    font-size:2.6rem;font-weight:900;color:#fff;
-    position:relative;z-index:1;
-    border:4px solid var(--bg);
-  }
-  .profile-info{flex:1;min-width:250px;position:relative;z-index:1}
-  .profile-info h2{font-size:1.7rem;font-weight:900;margin-bottom:4px}
-  .profile-info .role{
-    color:var(--accent-2);font-size:.96rem;margin-bottom:14px;
-    font-weight:600;
-  }
-  .profile-info p{color:var(--muted);font-size:1rem;margin-bottom:22px}
-  .links{display:flex;gap:12px;flex-wrap:wrap}
-  .links a{
-    text-decoration:none;color:var(--text);
-    background:rgba(255,255,255,.05);
-    border:1px solid var(--border);
-    padding:9px 18px;border-radius:999px;
-    font-size:.86rem;
-    transition:all .25s;
-    display:inline-flex;align-items:center;gap:6px;
-  }
-  .links a:hover{
-    background:rgba(124,92,255,.18);
-    border-color:rgba(124,92,255,.55);
-    transform:translateY(-2px);
+  .divider hr{
+    border:none;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(168,85,247,.5),rgba(34,211,238,.5),transparent);
   }
 
   /* ===== Footer ===== */
   footer{
-    text-align:center;padding:34px 24px;
-    color:var(--muted);font-size:.86rem;
-    border-top:1px solid var(--border);
+    text-align:center;padding:40px 24px;
+    color:var(--muted);font-size:.9rem;
   }
   footer .heart{
-    display:inline-block;
+    display:inline-block;color:#f472b6;
     animation:beat 1.4s ease infinite;
   }
   @keyframes beat{
     0%,100%{transform:scale(1)}
     50%{transform:scale(1.25)}
   }
+  footer strong{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-weight:800;
+  }
+
+  /* ===== Profile Modal ===== */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(5,4,10,.75);
+    backdrop-filter:blur(8px);
+    display:none;
+    align-items:center;justify-content:center;
+    padding:24px;
+    opacity:0;
+    transition:opacity .3s;
+  }
+  .modal-overlay.open{display:flex;opacity:1}
+  .modal{
+    width:100%;max-width:440px;
+    background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:32px;
+    position:relative;
+    transform:scale(.95);
+    transition:transform .3s;
+    box-shadow:0 30px 80px -20px rgba(168,85,247,.4);
+  }
+  .modal-overlay.open .modal{transform:scale(1)}
+  .modal h2{
+    font-size:1.4rem;font-weight:900;margin-bottom:6px;
+    text-align:center;
+  }
+  .modal .sub{
+    color:var(--muted);font-size:.88rem;text-align:center;margin-bottom:24px;
+  }
+  .close-btn{
+    position:absolute;top:14px;left:14px;
+    width:34px;height:34px;border-radius:10px;
+    background:rgba(255,255,255,.06);
+    border:1px solid var(--border);
+    color:var(--text);cursor:pointer;
+    font-size:1.1rem;display:grid;place-items:center;
+    transition:all .2s;
+  }
+  .close-btn:hover{background:rgba(255,255,255,.12)}
+
+  /* آپلود عکس */
+  .avatar-upload{
+    display:flex;flex-direction:column;align-items:center;
+    margin-bottom:22px;
+  }
+  .avatar-preview{
+    width:110px;height:110px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:grid;place-items:center;
+    font-size:2.2rem;font-weight:900;color:#fff;
+    overflow:hidden;position:relative;
+    border:4px solid rgba(168,85,247,.3);
+    cursor:pointer;
+    transition:all .25s;
+  }
+  .avatar-preview:hover{border-color:var(--accent);transform:scale(1.03)}
+  .avatar-preview img{width:100%;height:100%;object-fit:cover}
+  .avatar-preview .overlay-icon{
+    position:absolute;inset:0;
+    background:rgba(0,0,0,.55);
+    display:grid;place-items:center;
+    opacity:0;transition:opacity .25s;
+    font-size:1.6rem;
+  }
+  .avatar-preview:hover .overlay-icon{opacity:1}
+  .upload-hint{font-size:.78rem;color:var(--muted);margin-top:10px}
+
+  /* فیلد اسم */
+  .field{margin-bottom:20px}
+  .field label{
+    display:block;font-size:.85rem;color:var(--muted);
+    margin-bottom:8px;font-weight:600;
+  }
+  .field input{
+    width:100%;
+    padding:12px 16px;
+    background:rgba(255,255,255,.05);
+    border:1px solid var(--border);
+    border-radius:12px;
+    color:var(--text);
+    font-family:inherit;font-size:.95rem;
+    outline:none;transition:all .2s;
+  }
+  .field input:focus{
+    border-color:var(--accent);
+    background:rgba(168,85,247,.08);
+    box-shadow:0 0 0 3px rgba(168,85,247,.15);
+  }
+
+  /* دکمه ذخیره */
+  .save-btn{
+    width:100%;
+    padding:13px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    border:none;border-radius:12px;
+    color:#07060d;font-weight:800;font-size:.95rem;
+    font-family:inherit;cursor:pointer;
+    transition:all .25s;
+    box-shadow:0 10px 25px -8px rgba(168,85,247,.7);
+  }
+  .save-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 16px 35px -10px rgba(168,85,247,.9);
+  }
+  .save-btn.saved{
+    background:linear-gradient(135deg,#22c55e,#16a34a);
+    color:#fff;
+  }
 
   /* ===== Mobile ===== */
   @media (max-width:640px){
-    .hero{padding-top:70px}
-    .profile-box{padding:28px;text-align:center;justify-content:center}
-    .links{justify-content:center}
-    .avatar-wrap{margin:0 auto}
+    .hero{padding-top:60px}
+    .nav{padding:12px 16px}
+    .logo{font-size:1.1rem}
+    .profile-btn{padding:8px 14px;font-size:.82rem}
   }
 </style>
 </head>
 <body>
 
-<div id="particles"></div>
-<div class="grid-overlay"></div>
+<div id="space"></div>
+<div id="snow"></div>
 
 <!-- ===== Header ===== -->
 <header>
   <nav class="nav">
-    <div class="logo">AshaVa</div>
-    <div>
-      <a href="#cards">امکانات</a>
-      <a href="#profile">پروفایل</a>
-    </div>
+    <a href="#profile" class="profile-btn" id="openProfile">
+      <span class="avatar-mini" id="navAvatar">👤</span>
+      پروفایل
+    </a>
+    <div class="logo">Nanas kade</div>
   </nav>
 </header>
 
 <!-- ===== Hero ===== -->
-<section class="hero">
-  <div class="badge"><span class="dot"></span> در حال ساخت آینده</div>
-  <h1>اینجا چیزهای <span class="grad">خفن</span> ساخته می‌شوند</h1>
-  <p>جایی برای ایده‌های جسورانه، طراحی‌های متفاوت و تجربه‌هایی که فراموش نمی‌شوند.</p>
-  <div class="hero-actions">
-    <a href="#cards" class="btn btn-primary">کشف کن ↓</a>
-    <a href="#profile" class="btn btn-ghost">درباره من</a>
-  </div>
+<section class="hero" id="home">
+  <div class="badge"><span class="dot"></span> به Nanas kade خوش آمدی</div>
+  <h1><span class="grad">Nanas kade</span></h1>
+  <p>جایی که کنجکاوی به ماجراجویی تبدیل می‌شود و هر کلیک یک داستان تازه است.</p>
 </section>
 
 <!-- ===== Cards ===== -->
 <section class="cards" id="cards">
-  <div class="card">
+  <div class="card theme-1">
     <span class="num">01</span>
-    <div class="icon">⚡</div>
-    <h3>سریع و بی‌وقفه</h3>
-    <p>ساخته‌شده برای سرعت؛ بدون معطلی، بدون وقفه. تجربه‌ای روان که کاربر را نگه می‌دارد.</p>
+    <div class="icon">🎉</div>
+    <h3>به این دنیا خوش اومدی</h3>
+    <p>اینجا تفریح و جایزه براهه. هر گوشه‌ای یه سورپرایز منتظرته، فقط کافیه قدم بذاری تو.</p>
   </div>
-  <div class="card">
+  <div class="card theme-2">
     <span class="num">02</span>
-    <div class="icon">🎯</div>
-    <h3>دقیق و هدفمند</h3>
-    <p>هر جزئیات با هدف طراحی شده. هیچ چیز اضافه‌ای وجود ندارد، فقط آنچه لازم است.</p>
+    <div class="icon">🧭</div>
+    <h3>برای کنجکاوها و ماجراجوها</h3>
+    <p>اینجا برای افراد کنجکاو و ماجراجو آماده‌ست. اگه دنبال چیزهای تازه‌ای، همینجاست.</p>
   </div>
-  <div class="card">
+  <div class="card theme-3">
     <span class="num">03</span>
-    <div class="icon">🚀</div>
-    <h3>آماده‌ی پرواز</h3>
-    <p>زیرساختی مدرن و مقیاس‌پذیر که همراه رشد شما بزرگ می‌شود، نه جلوی آن را می‌گیرد.</p>
+    <div class="icon">⚔️</div>
+    <h3>کاراکترت رو انتخاب کن</h3>
+    <p>کاراکتر رو انتخاب کن و بزن تو دل ماجرا. سرنوشتت رو خودت می‌سازی.</p>
   </div>
 </section>
 
-<!-- ===== Profile ===== -->
-<section class="profile" id="profile">
-  <div class="profile-box">
-    <div class="avatar-wrap">
-      <div class="avatar">آ</div>
-    </div>
-    <div class="profile-info">
-      <h2>پروفایل</h2>
-      <div class="role">توسعه‌دهنده و سازنده‌ی تجربه‌های وب</div>
-      <p>عاشق ساختن چیزهایی که هم کار می‌کنند هم چشم را نوازش می‌دهند. اینجا خانه‌ی ایده‌های من است.</p>
-      <div class="links">
-        <a href="#" target="_blank">💼 لینکدین</a>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- ===== Divider ===== -->
+<div class="divider"><hr></div>
 
 <!-- ===== Footer ===== -->
 <footer>
-  ساخته‌شده با <span class="heart">☕</span> و کمی دیوانگی — AshaVa
+  ساخته شده با <span class="heart">❤</span> شرکت <strong>Nanas</strong>
 </footer>
 
+<!-- ===== Profile Modal ===== -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal">
+    <button class="close-btn" id="closeProfile">✕</button>
+    <h2>پروفایل تو</h2>
+    <p class="sub">عکس و اسمت رو بذار، ذخیره می‌شه و با رفرش نمی‌پره.</p>
+
+    <div class="avatar-upload">
+      <div class="avatar-preview" id="avatarPreview" title="برای تغییر عکس کلیک کن">
+        <span id="avatarLetter">👤</span>
+        <div class="overlay-icon">📷</div>
+      </div>
+      <div class="upload-hint">برای آپلود عکس کلیک کن</div>
+      <input type="file" id="avatarInput" accept="image/*" hidden />
+    </div>
+
+    <div class="field">
+      <label for="nameInput">اسم تو</label>
+      <input type="text" id="nameInput" placeholder="اسمت رو بنویس..." maxlength="30" />
+    </div>
+
+    <button class="save-btn" id="saveProfile">ذخیره پروفایل</button>
+  </div>
+</div>
+
 <script>
-  // ===== Reveal on scroll =====
+  /* ===== برف ===== */
+  const snow = document.getElementById('snow');
+  const flakeChars = ['❄','❅','❆','•','✦'];
+  for (let i = 0; i < 60; i++) {
+    const f = document.createElement('div');
+    f.className = 'flake';
+    f.textContent = flakeChars[Math.floor(Math.random() * flakeChars.length)];
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = (Math.random() * 14 + 6) + 'px';
+    f.style.animationDuration = (Math.random() * 8 + 6) + 's';
+    f.style.animationDelay = (Math.random() * 8) + 's';
+    f.style.opacity = Math.random() * 0.6 + 0.3;
+    snow.appendChild(f);
+  }
+
+  /* ===== ستاره‌ها ===== */
+  const space = document.getElementById('space');
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 100 + 'vh';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    space.appendChild(s);
+  }
+
+  /* ===== Reveal on scroll ===== */
   const cards = document.querySelectorAll('.card');
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e, i) => {
@@ -406,27 +507,110 @@
   }, { threshold: 0.15 });
   cards.forEach(c => io.observe(c));
 
-  // ===== Header shadow on scroll =====
-  const header = document.querySelector('header');
-  window.addEventListener('scroll', () => {
-    header.style.background = window.scrollY > 20
-      ? 'rgba(6,7,11,.85)'
-      : 'rgba(6,7,11,.55)';
-  });
-
-  // ===== Mouse tilt effect on cards =====
+  /* ===== Tilt effect ===== */
   cards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform =
-        `translateY(-8px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg)`;
+      card.style.transform = `translateY(-8px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg)`;
     });
     card.addEventListener('mouseleave', () => {
       card.style.transform = 'translateY(0) rotateX(0) rotateY(0)';
     });
   });
+
+  /* ===== پروفایل: منطق ===== */
+  const modal = document.getElementById('profileModal');
+  const openBtn = document.getElementById('openProfile');
+  const closeBtn = document.getElementById('closeProfile');
+  const avatarPreview = document.getElementById('avatarPreview');
+  const avatarInput = document.getElementById('avatarInput');
+  const avatarLetter = document.getElementById('avatarLetter');
+  const nameInput = document.getElementById('nameInput');
+  const saveBtn = document.getElementById('saveProfile');
+  const navAvatar = document.getElementById('navAvatar');
+
+  // کلیدهای localStorage
+  const KEY_IMG = 'nanas_avatar';
+  const KEY_NAME = 'nanas_name';
+
+  // بارگذاری از localStorage
+  function loadProfile() {
+    const savedImg = localStorage.getItem(KEY_IMG);
+    const savedName = localStorage.getItem(KEY_NAME);
+
+    if (savedImg) {
+      avatarPreview.innerHTML = `<img src="${savedImg}" alt="avatar"><div class="overlay-icon">📷</div>`;
+      navAvatar.innerHTML = `<img src="${savedImg}" alt="avatar">`;
+    }
+    if (savedName) {
+      nameInput.value = savedName;
+      if (!savedImg) {
+        avatarLetter.textContent = savedName.charAt(0).toUpperCase();
+      }
+    }
+  }
+  loadProfile();
+
+  // باز/بسته کردن مودال
+  openBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    modal.classList.add('open');
+  });
+  closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+
+  // آپلود عکس
+  avatarPreview.addEventListener('click', () => avatarInput.click());
+  avatarInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      alert('حجم عکس باید کمتر از ۲ مگابایت باشه!');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const dataUrl = ev.target.result;
+      avatarPreview.innerHTML = `<img src="${dataUrl}" alt="avatar"><div class="overlay-icon">📷</div>`;
+      // ذخیره فوری
+      try {
+        localStorage.setItem(KEY_IMG, dataUrl);
+      } catch (err) {
+        alert('عکس ذخیره نشد (حافظه پر است). یه عکس کوچیک‌تر انتخاب کن.');
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // ذخیره اسم + آواتار
+  saveBtn.addEventListener('click', () => {
+    const name = nameInput.value.trim();
+    if (name) {
+      localStorage.setItem(KEY_NAME, name);
+      if (!localStorage.getItem(KEY_IMG)) {
+        avatarLetter.textContent = name.charAt(0).toUpperCase();
+        navAvatar.textContent = name.charAt(0).toUpperCase();
+      }
+    } else {
+      localStorage.removeItem(KEY_NAME);
+    }
+
+    // بازخورد
+    saveBtn.textContent = '✓ ذخیره شد!';
+    saveBtn.classList.add('saved');
+    setTimeout(() => {
+      saveBtn.textContent = 'ذخیره پروفایل';
+      saveBtn.classList.remove('saved');
+      modal.classList.remove('open');
+    }, 1200);
+  });
+
+  // اگر عکس ذخیره شد، حرف اول آواتار ناوبری هم عوض بشه
+  window.addEventListener('load', loadProfile);
 </script>
 
 </body>
