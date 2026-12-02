@@ -3,181 +3,329 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AshaVa — جایی برای ساختن</title>
+<title>AshaVa — ساخته‌شده برای متفاوت بودن</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0d12;
-    --surface:#12151d;
-    --surface-2:#171b25;
-    --text:#e8eaf0;
-    --muted:#9aa3b2;
-    --accent:#6c5ce7;
-    --accent-2:#00d2ff;
+    --bg:#06070b;
+    --surface:#0e1119;
+    --surface-2:#141926;
+    --text:#eef1f7;
+    --muted:#8b95a7;
+    --accent:#7c5cff;
+    --accent-2:#00e0ff;
+    --accent-3:#ff4d9d;
     --border:rgba(255,255,255,.08);
-    --radius:18px;
+    --radius:20px;
   }
 
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
     font-family:'Vazirmatn',system-ui,sans-serif;
-    background:
-      radial-gradient(1200px 600px at 80% -10%, rgba(108,92,231,.25), transparent 60%),
-      radial-gradient(900px 500px at 0% 10%, rgba(0,210,255,.12), transparent 60%),
-      var(--bg);
+    background:var(--bg);
     color:var(--text);
-    line-height:1.8;
+    line-height:1.85;
     min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  /* ===== پس‌زمینه ذرات ===== */
+  #particles{
+    position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(1200px 700px at 85% -10%, rgba(124,92,255,.25), transparent 60%),
+      radial-gradient(900px 600px at 0% 20%, rgba(0,224,255,.14), transparent 60%),
+      radial-gradient(800px 500px at 50% 120%, rgba(255,77,157,.10), transparent 60%);
+  }
+  .grid-overlay{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse at center, black 30%, transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse at center, black 30%, transparent 80%);
   }
 
   /* ===== Header ===== */
   header{
     position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(14px);
-    background:rgba(11,13,18,.6);
+    backdrop-filter:blur(16px);
+    background:rgba(6,7,11,.55);
     border-bottom:1px solid var(--border);
+    transition:background .3s;
   }
   .nav{
-    max-width:1100px;margin:0 auto;
+    max-width:1150px;margin:0 auto;
     display:flex;align-items:center;justify-content:space-between;
     padding:16px 24px;
   }
   .logo{
-    font-weight:800;font-size:1.25rem;letter-spacing:.5px;
-    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    font-weight:900;font-size:1.35rem;letter-spacing:.5px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
+    background-size:200% 200%;
     -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:gradientMove 6s ease infinite;
+  }
+  @keyframes gradientMove{
+    0%,100%{background-position:0% 50%}
+    50%{background-position:100% 50%}
   }
   .nav a{
     color:var(--muted);text-decoration:none;font-size:.95rem;
-    margin-inline-start:20px;transition:color .2s;
+    margin-inline-start:22px;transition:color .2s;
+    position:relative;
+  }
+  .nav a::after{
+    content:"";position:absolute;bottom:-4px;right:0;width:0;height:2px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    transition:width .3s;
   }
   .nav a:hover{color:var(--text)}
+  .nav a:hover::after{width:100%}
 
   /* ===== Hero ===== */
   .hero{
-    max-width:1100px;margin:0 auto;
-    padding:90px 24px 40px;
+    max-width:1150px;margin:0 auto;
+    padding:110px 24px 50px;
     text-align:center;
+    position:relative;
   }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(124,92,255,.12);
+    border:1px solid rgba(124,92,255,.35);
+    color:#c9bcff;
+    padding:7px 16px;border-radius:999px;
+    font-size:.82rem;margin-bottom:26px;
+    animation:fadeUp .8s ease both;
+  }
+  .badge .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:#4ade80;
+    box-shadow:0 0 0 0 rgba(74,222,128,.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}
+    70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}
+    100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}
+  }
+
   .hero h1{
-    font-size:clamp(2rem,5vw,3.4rem);
-    font-weight:800;line-height:1.3;
-    margin-bottom:18px;
+    font-size:clamp(2.2rem,6vw,4rem);
+    font-weight:900;line-height:1.25;
+    margin-bottom:22px;
+    animation:fadeUp .8s .1s ease both;
   }
-  .hero h1 span{
-    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  .hero h1 .grad{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
+    background-size:200% 200%;
     -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:gradientMove 6s ease infinite;
   }
   .hero p{
-    color:var(--muted);font-size:1.1rem;
-    max-width:620px;margin:0 auto 10px;
+    color:var(--muted);font-size:1.12rem;
+    max-width:640px;margin:0 auto 34px;
+    animation:fadeUp .8s .2s ease both;
+  }
+
+  .hero-actions{
+    display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+    animation:fadeUp .8s .3s ease both;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 28px;border-radius:999px;
+    font-size:.98rem;font-weight:600;
+    text-decoration:none;cursor:pointer;border:none;
+    transition:transform .2s, box-shadow .3s;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#06070b;
+    box-shadow:0 10px 30px -10px rgba(124,92,255,.7);
+  }
+  .btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 18px 40px -12px rgba(124,92,255,.9);
+  }
+  .btn-ghost{
+    background:rgba(255,255,255,.05);
+    border:1px solid var(--border);
+    color:var(--text);
+  }
+  .btn-ghost:hover{
+    background:rgba(255,255,255,.1);
+    transform:translateY(-3px);
+  }
+
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(24px)}
+    to{opacity:1;transform:translateY(0)}
   }
 
   /* ===== Cards ===== */
   .cards{
-    max-width:1100px;margin:40px auto 0;
+    max-width:1150px;margin:70px auto 0;
     padding:0 24px;
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-    gap:22px;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:24px;
   }
   .card{
     background:linear-gradient(180deg,var(--surface-2),var(--surface));
     border:1px solid var(--border);
     border-radius:var(--radius);
-    padding:28px 24px;
+    padding:32px 26px;
     position:relative;
     overflow:hidden;
-    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    opacity:0;transform:translateY(30px);
+    transition:transform .4s cubic-bezier(.2,.8,.2,1),
+               border-color .3s, box-shadow .4s;
   }
+  .card.revealed{opacity:1;transform:translateY(0)}
   .card::before{
     content:"";
     position:absolute;inset:0;
-    background:radial-gradient(400px 200px at 50% -20%, rgba(108,92,231,.25), transparent 70%);
-    opacity:0;transition:opacity .3s;
+    background:radial-gradient(500px 240px at 50% -20%, rgba(124,92,255,.3), transparent 70%);
+    opacity:0;transition:opacity .4s;
+  }
+  .card::after{
+    content:"";
+    position:absolute;inset:-1px;border-radius:var(--radius);
+    padding:1px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2),var(--accent-3));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    opacity:0;transition:opacity .4s;
+    pointer-events:none;
   }
   .card:hover{
-    transform:translateY(-6px);
-    border-color:rgba(108,92,231,.5);
-    box-shadow:0 20px 40px -20px rgba(108,92,231,.45);
+    transform:translateY(-8px);
+    box-shadow:0 24px 50px -24px rgba(124,92,255,.5);
   }
   .card:hover::before{opacity:1}
+  .card:hover::after{opacity:1}
+
   .card .icon{
-    width:48px;height:48px;border-radius:14px;
+    width:54px;height:54px;border-radius:16px;
     display:grid;place-items:center;
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    font-size:1.4rem;margin-bottom:16px;
+    font-size:1.6rem;margin-bottom:18px;
     position:relative;z-index:1;
+    box-shadow:0 8px 20px -6px rgba(124,92,255,.6);
+    transition:transform .3s;
   }
+  .card:hover .icon{transform:scale(1.1) rotate(-6deg)}
   .card h3{
-    font-size:1.15rem;font-weight:700;margin-bottom:8px;
+    font-size:1.2rem;font-weight:800;margin-bottom:10px;
     position:relative;z-index:1;
   }
   .card p{
-    color:var(--muted);font-size:.95rem;
+    color:var(--muted);font-size:.96rem;
     position:relative;z-index:1;
+  }
+  .card .num{
+    position:absolute;top:14px;left:20px;
+    font-size:3.4rem;font-weight:900;
+    color:rgba(255,255,255,.04);
+    z-index:0;line-height:1;
   }
 
   /* ===== Profile ===== */
   .profile{
-    max-width:1100px;margin:100px auto 60px;
+    max-width:1150px;margin:110px auto 70px;
     padding:0 24px;
   }
   .profile-box{
-    display:flex;align-items:center;gap:32px;
+    display:flex;align-items:center;gap:36px;
     background:linear-gradient(180deg,var(--surface-2),var(--surface));
     border:1px solid var(--border);
-    border-radius:24px;
-    padding:36px;
+    border-radius:26px;
+    padding:40px;
     flex-wrap:wrap;
+    position:relative;
+    overflow:hidden;
   }
+  .profile-box::before{
+    content:"";
+    position:absolute;top:-50%;right:-20%;
+    width:400px;height:400px;
+    background:radial-gradient(circle, rgba(124,92,255,.25), transparent 70%);
+    pointer-events:none;
+  }
+  .avatar-wrap{
+    position:relative;flex-shrink:0;
+  }
+  .avatar-wrap::before{
+    content:"";position:absolute;inset:-6px;border-radius:50%;
+    background:conic-gradient(var(--accent),var(--accent-2),var(--accent-3),var(--accent));
+    animation:spin 4s linear infinite;
+    filter:blur(2px);
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
   .avatar{
-    width:120px;height:120px;border-radius:50%;
+    width:124px;height:124px;border-radius:50%;
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
     display:grid;place-items:center;
-    font-size:2.4rem;font-weight:800;color:#fff;
-    flex-shrink:0;
-    box-shadow:0 0 0 6px rgba(108,92,231,.15);
+    font-size:2.6rem;font-weight:900;color:#fff;
+    position:relative;z-index:1;
+    border:4px solid var(--bg);
   }
-  .profile-info{flex:1;min-width:240px}
-  .profile-info h2{
-    font-size:1.6rem;font-weight:800;margin-bottom:6px;
-  }
+  .profile-info{flex:1;min-width:250px;position:relative;z-index:1}
+  .profile-info h2{font-size:1.7rem;font-weight:900;margin-bottom:4px}
   .profile-info .role{
-    color:var(--accent-2);font-size:.95rem;margin-bottom:14px;
+    color:var(--accent-2);font-size:.96rem;margin-bottom:14px;
+    font-weight:600;
   }
-  .profile-info p{color:var(--muted);font-size:.98rem;margin-bottom:18px}
+  .profile-info p{color:var(--muted);font-size:1rem;margin-bottom:22px}
   .links{display:flex;gap:12px;flex-wrap:wrap}
   .links a{
     text-decoration:none;color:var(--text);
-    background:rgba(255,255,255,.06);
+    background:rgba(255,255,255,.05);
     border:1px solid var(--border);
-    padding:8px 16px;border-radius:999px;
-    font-size:.85rem;transition:all .2s;
+    padding:9px 18px;border-radius:999px;
+    font-size:.86rem;
+    transition:all .25s;
+    display:inline-flex;align-items:center;gap:6px;
   }
   .links a:hover{
-    background:rgba(108,92,231,.2);
-    border-color:rgba(108,92,231,.5);
+    background:rgba(124,92,255,.18);
+    border-color:rgba(124,92,255,.55);
+    transform:translateY(-2px);
   }
 
   /* ===== Footer ===== */
   footer{
-    text-align:center;padding:30px 24px;
-    color:var(--muted);font-size:.85rem;
+    text-align:center;padding:34px 24px;
+    color:var(--muted);font-size:.86rem;
     border-top:1px solid var(--border);
+  }
+  footer .heart{
+    display:inline-block;
+    animation:beat 1.4s ease infinite;
+  }
+  @keyframes beat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.25)}
   }
 
   /* ===== Mobile ===== */
   @media (max-width:640px){
-    .hero{padding-top:60px}
-    .profile-box{padding:24px;text-align:center;justify-content:center}
+    .hero{padding-top:70px}
+    .profile-box{padding:28px;text-align:center;justify-content:center}
     .links{justify-content:center}
+    .avatar-wrap{margin:0 auto}
   }
 </style>
 </head>
 <body>
+
+<div id="particles"></div>
+<div class="grid-overlay"></div>
 
 <!-- ===== Header ===== -->
 <header>
@@ -192,23 +340,31 @@
 
 <!-- ===== Hero ===== -->
 <section class="hero">
-  <h1>اینجا <span>چیزهای خفن</span> ساخته می‌شوند</h1>
+  <div class="badge"><span class="dot"></span> در حال ساخت آینده</div>
+  <h1>اینجا چیزهای <span class="grad">خفن</span> ساخته می‌شوند</h1>
   <p>جایی برای ایده‌های جسورانه، طراحی‌های متفاوت و تجربه‌هایی که فراموش نمی‌شوند.</p>
+  <div class="hero-actions">
+    <a href="#cards" class="btn btn-primary">کشف کن ↓</a>
+    <a href="#profile" class="btn btn-ghost">درباره من</a>
+  </div>
 </section>
 
 <!-- ===== Cards ===== -->
 <section class="cards" id="cards">
   <div class="card">
+    <span class="num">01</span>
     <div class="icon">⚡</div>
     <h3>سریع و بی‌وقفه</h3>
     <p>ساخته‌شده برای سرعت؛ بدون معطلی، بدون وقفه. تجربه‌ای روان که کاربر را نگه می‌دارد.</p>
   </div>
   <div class="card">
+    <span class="num">02</span>
     <div class="icon">🎯</div>
     <h3>دقیق و هدفمند</h3>
     <p>هر جزئیات با هدف طراحی شده. هیچ چیز اضافه‌ای وجود ندارد، فقط آنچه لازم است.</p>
   </div>
   <div class="card">
+    <span class="num">03</span>
     <div class="icon">🚀</div>
     <h3>آماده‌ی پرواز</h3>
     <p>زیرساختی مدرن و مقیاس‌پذیر که همراه رشد شما بزرگ می‌شود، نه جلوی آن را می‌گیرد.</p>
@@ -218,15 +374,17 @@
 <!-- ===== Profile ===== -->
 <section class="profile" id="profile">
   <div class="profile-box">
-    <div class="avatar">ا</div>
+    <div class="avatar-wrap">
+      <div class="avatar">ا</div>
+    </div>
     <div class="profile-info">
       <h2>امیرحسین هاشمی‌پور</h2>
       <div class="role">توسعه‌دهنده و سازنده‌ی تجربه‌های وب</div>
       <p>عاشق ساختن چیزهایی که هم کار می‌کنند هم چشم را نوازش می‌دهند. اینجا خانه‌ی ایده‌های من است.</p>
       <div class="links">
-        <a href="https://github.com/amirhoseinhashemipoor-spec" target="_blank">GitHub</a>
-        <a href="#" target="_blank">لینکدین</a>
-        <a href="#" target="_blank">تماس</a>
+        <a href="https://github.com/amirhoseinhashemipoor-spec" target="_blank">🐙 GitHub</a>
+        <a href="#" target="_blank">💼 لینکدین</a>
+        <a href="#" target="_blank">✉️ تماس</a>
       </div>
     </div>
   </div>
@@ -234,8 +392,44 @@
 
 <!-- ===== Footer ===== -->
 <footer>
-  ساخته‌شده با ☕ و کمی دیوانگی — AshaVa
+  ساخته‌شده با <span class="heart">☕</span> و کمی دیوانگی — AshaVa
 </footer>
+
+<script>
+  // ===== Reveal on scroll =====
+  const cards = document.querySelectorAll('.card');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('revealed'), i * 120);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  cards.forEach(c => io.observe(c));
+
+  // ===== Header shadow on scroll =====
+  const header = document.querySelector('header');
+  window.addEventListener('scroll', () => {
+    header.style.background = window.scrollY > 20
+      ? 'rgba(6,7,11,.85)'
+      : 'rgba(6,7,11,.55)';
+  });
+
+  // ===== Mouse tilt effect on cards =====
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform =
+        `translateY(-8px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'translateY(0) rotateX(0) rotateY(0)';
+    });
+  });
+</script>
 
 </body>
 </html>
